@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Selvakumar A | Azure DevOps Engineer</title>
+<title>Selvakumar A | Azure DevOps & Monitoring Engineer</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
@@ -15,41 +15,48 @@
   --card:rgba(15,23,42,.85);
   --card-light:rgba(255,255,255,.9);
   --accent:#38bdf8;
+  --accent-bright:#64ffda;
+  --accent-glow:rgba(56,189,248,.8);
   --text:#e5e7eb;
   --text-light:#1f2937;
   --muted:#94a3b8;
   --muted-light:#64748b;
   --glass:blur(18px);
-  --transition:.3s;
+  --transition:.4s;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{
   font-family:Poppins,sans-serif;
   background:var(--bg);
   color:var(--text);
-  transition:.3s;
+  transition:background var(--transition), color var(--transition);
+  scroll-behavior:smooth;
 }
 body.light{
   background:var(--bg-light);
   color:var(--text-light);
 }
+body.light .glass{background:var(--card-light);}
 .container{max-width:1200px;margin:auto;padding:3rem 1.5rem;}
 .glass{
   background:var(--card);
   backdrop-filter:var(--glass);
-  border-radius:22px;
+  border-radius:24px;
   border:1px solid rgba(56,189,248,.25);
   box-shadow:0 0 40px rgba(56,189,248,.15);
+  transition:all var(--transition);
 }
-body.light .glass{background:var(--card-light)}
+
+/* Navbar */
 nav{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:1.3rem 2rem;
+  padding:1.5rem 2rem;
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:100;
+  backdrop-filter:var(--glass);
   background:var(--card);
 }
 nav h2{color:var(--accent)}
@@ -57,96 +64,184 @@ nav a{
   color:var(--muted);
   margin-left:1.2rem;
   text-decoration:none;
+  transition:color var(--transition);
 }
 nav a:hover{color:var(--accent)}
-.theme-toggle{cursor:pointer;color:var(--accent)}
+.theme-toggle{
+  cursor:pointer;
+  font-size:1.2rem;
+  margin-left:1rem;
+  color:var(--accent);
+}
 
+/* Hero */
 .hero{
   display:grid;
   grid-template-columns:1fr 1.3fr;
   gap:3rem;
-  padding:3rem 0;
+  padding:2rem 0;
   align-items:center;
 }
 .hero img{
   width:100%;
   border-radius:20px;
   box-shadow:0 0 30px rgba(56,189,248,.4);
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
 }
 .hero h1{font-size:2.8rem}
 .hero span{color:var(--accent)}
-.hero p{color:var(--muted);margin:.8rem 0}
+.hero .description {
+  margin:1.5rem 0;
+  color:var(--muted);
+  line-height:1.6;
+  font-size:1.1rem;
+}
+.hero .skills-line {
+  font-size:1.2rem;
+  color:var(--muted);
+  margin-bottom:1.2rem;
+}
+#typing{
+  border-right:2px solid var(--accent);
+  padding-right:3px;
+  font-weight:600;
+  color:var(--accent);
+}
 
+/* Buttons */
 .btn{
   display:inline-block;
-  padding:.7rem 1.5rem;
+  padding:.8rem 1.6rem;
   border-radius:30px;
   background:var(--accent);
   color:#020617;
   font-weight:600;
   text-decoration:none;
   margin-right:1rem;
+  transition:all var(--transition);
+}
+.btn:hover{
+  transform:translateY(-6px) scale(1.05);
+  box-shadow:0 10px 30px var(--accent-glow);
 }
 .btn.outline{
   background:none;
-  border:1px solid var(--accent);
+  border:2px solid var(--accent);
   color:var(--accent);
 }
-
-#typing{
-  border-right:2px solid var(--accent);
-  padding-right:5px;
-  color:var(--accent);
-  font-weight:600;
+.btn.outline:hover{
+  background:var(--accent);
+  color:#020617;
 }
 
+/* Stats */
 .stats{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1.8rem;
+  padding:2rem;
+  margin:2rem 0;
+  border-radius:20px;
   text-align:center;
-  padding:2rem 0;
 }
-.stats h3{color:var(--accent);font-size:1.8rem}
+.count{
+  font-size:3rem;
+  font-weight:800;
+  background:linear-gradient(90deg,#38bdf8,#64ffda);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
 
+/* Sections */
 section{margin-top:4rem}
-section h2{text-align:center;font-size:2.2rem;margin-bottom:2rem}
+section h2{
+  text-align:center;
+  margin-bottom:3rem;
+  font-size:2.4rem;
+}
 section h2 span{color:var(--accent)}
 
+/* Grid */
 .grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:1.5rem;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:2rem;
 }
+
+/* Cards */
 .card{
-  padding:1.8rem;
-  border-radius:18px;
-  transition:.3s;
+  padding:2.5rem 2rem;
+  border-radius:24px;
+  text-align:center;
+  transition:all .4s;
+  background:var(--card);
 }
 .card:hover{
-  transform:translateY(-8px);
-  box-shadow:0 0 30px var(--accent);
+  transform:translateY(-20px) scale(1.05);
+  box-shadow:0 30px 60px var(--accent-glow);
 }
-.card img{width:40px;margin-bottom:1rem}
+.card i{
+  font-size:3rem;
+  color:var(--accent);
+  margin-bottom:1.5rem;
+}
+.card p{color:var(--muted);line-height:1.6}
+.card ul{text-align:left;margin-top:1rem;color:var(--muted)}
+.impact{color:var(--accent);font-weight:600;margin-top:1rem}
 
+/* Footer */
 footer{
+  padding:4rem 0 2rem;
   text-align:center;
-  margin:4rem 0 2rem;
-  color:var(--muted);
 }
+footer h2{
+  color:var(--accent);
+  font-size:2rem;
+  margin-bottom:2rem;
+}
+.contact-links{
+  display:flex;
+  justify-content:center;
+  gap:2rem;
+  flex-wrap:wrap;
+  margin-bottom:2rem;
+}
+.contact-item{
+  display:flex;
+  align-items:center;
+  background:rgba(56,189,248,.15);
+  border-radius:50px;
+  padding:.8rem 2rem;
+  color:var(--accent);
+  text-decoration:none;
+  transition:.3s;
+}
+.contact-item:hover{
+  background:var(--accent);
+  color:#020617;
+  transform:scale(1.05);
+}
+.contact-item i{margin-right:.8rem}
+.copyright{color:var(--muted);font-size:.9rem}
 </style>
 </head>
 
 <body>
+
 <div class="container glass">
 
 <nav>
   <h2>Portfolio</h2>
   <div>
     <a href="#about">About</a>
-    <a href="#skills">Skills</a>
+    <a href="#services">Expertise</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
-    <i class="fas fa-moon theme-toggle" id="toggle"></i>
+    <i class="fas fa-sun theme-toggle" id="toggle"></i>
   </div>
 </nav>
 
@@ -156,62 +251,137 @@ footer{
     <p>Hello, I’m</p>
     <h1><span>Selvakumar A</span></h1>
     <h3>Azure DevOps & Monitoring Engineer</h3>
-    <p>Skills: <span id="typing"></span></p>
+    <p class="skills-line">Skills: <span id="typing"></span></p>
+    <p class="description">
+      Passionate about building reliable cloud-native monitoring and DevOps platforms.
+      Experienced in Prometheus, Grafana, Azure AKS, Kubernetes, CI/CD pipelines,
+      and production observability systems.
+    </p>
     <a class="btn" href="#">Download Resume</a>
-    <a class="btn outline" href="#contact">Contact</a>
+    <a class="btn outline" href="#contact">Contact Me</a>
   </div>
 </div>
 
 <div class="stats">
-  <div><h3>1.5+</h3><p>Years Experience</p></div>
-  <div><h3>100+</h3><p>Dashboards Created</p></div>
-  <div><h3>25+</h3><p>Prod Systems</p></div>
-  <div><h3>99.99%</h3><p>Availability Focus</p></div>
+  <div>
+    <span class="count" data-target="1.5">0</span>
+    <p>Years Of Experience</p>
+  </div>
+  <div>
+    <span class="count" data-target="100">0</span>
+    <p>Dashboards Created</p>
+  </div>
+  <div>
+    <span class="count" data-target="25">0</span>
+    <p>Production Systems</p>
+  </div>
+  <div>
+    <span class="count" data-target="99.99">0</span>
+    <p>Uptime Focus (%)</p>
+  </div>
 </div>
 
 </div>
 
-<section id="skills" class="container">
-<h2>Core <span>Skills</span></h2>
+<section id="services" class="container">
+<h2>My <span>Expertise</span></h2>
 <div class="grid">
-  <div class="card glass"><h3>Prometheus</h3><p>Node Exporter, kube-state-metrics, alert rules</p></div>
-  <div class="card glass"><h3>Grafana</h3><p>Dashboards, alerts, SLA/SLO</p></div>
-  <div class="card glass"><h3>Azure & AWS</h3><p>AKS, EC2, CloudWatch, Azure Monitor</p></div>
-  <div class="card glass"><h3>CI/CD</h3><p>Jenkins, GitHub, ArgoCD, Helm</p></div>
+  <div class="card glass">
+    <i class="fas fa-chart-line"></i>
+    <h3>Prometheus</h3>
+    <p>Node exporters, kube-state-metrics, PromQL tuning & alert rules.</p>
+  </div>
+
+  <div class="card glass">
+    <i class="fas fa-tachometer-alt"></i>
+    <h3>Grafana</h3>
+    <p>Production dashboards, SLA/SLO metrics & alerting.</p>
+  </div>
+
+  <div class="card glass">
+    <i class="fas fa-cloud"></i>
+    <h3>Azure & AWS</h3>
+    <p>AKS, EC2, CloudWatch, Azure Monitor & IAM.</p>
+  </div>
+
+  <div class="card glass">
+    <i class="fas fa-code-branch"></i>
+    <h3>CI/CD</h3>
+    <p>Jenkins, GitHub Actions, ArgoCD & Helm deployments.</p>
+  </div>
 </div>
 </section>
 
 <section id="projects" class="container">
-<h2>Key <span>Project</span></h2>
-<div class="card glass">
-<h3>Smart City Monitoring Platform</h3>
-<p>
-End-to-end monitoring for mission-critical Smart City & Emergency Response systems (100/108/112).
-Implemented Prometheus & Grafana dashboards, Alertmanager notifications, and Kubernetes monitoring
-to improve observability and reduce MTTR.
-</p>
+<h2>Featured <span>Projects</span></h2>
+<div class="grid">
+  <div class="card glass">
+    <h3>Smart City Monitoring Platform</h3>
+    <p>End-to-end monitoring for Smart City & Emergency Response systems.</p>
+    <ul>
+      <li>Prometheus + Node Exporters</li>
+      <li>Grafana dashboards for infra & apps</li>
+      <li>Alertmanager email integration</li>
+      <li>Kubernetes production monitoring</li>
+    </ul>
+    <p class="impact">Impact: 99.99% uptime visibility • Reduced MTTR</p>
+  </div>
 </div>
 </section>
 
 <footer id="contact">
-📍 Bangalore · 📞 9786820914 · ✉️ selvaarjun1011@gmail.com  
-<br/>© 2026 Selvakumar A
+  <h2>Get in Touch</h2>
+  <div class="contact-links">
+    <a href="tel:+919786820914" class="contact-item">
+      <i class="fas fa-phone"></i> +91 9786820914
+    </a>
+    <a href="mailto:selvaarjun1011@gmail.com" class="contact-item">
+      <i class="fas fa-envelope"></i> selvaarjun1011@gmail.com
+    </a>
+    <a href="#" class="contact-item">
+      <i class="fab fa-linkedin-in"></i> LinkedIn Profile
+    </a>
+  </div>
+  <div class="copyright">
+    © 2026 Selvakumar A · Azure DevOps Engineer
+  </div>
 </footer>
 
 <script>
-const skills=["Prometheus","Grafana","Azure AKS","AWS","Jenkins","ArgoCD"];
-let i=0,j=0,el=document.getElementById("typing");
+document.getElementById("toggle").onclick=()=>document.body.classList.toggle("light");
+
+/* Animated Counter */
+const counters=document.querySelectorAll(".count");
+counters.forEach(counter=>{
+  const target=parseFloat(counter.dataset.target);
+  let current=0;
+  const speed=80;
+  const increment=target/speed;
+  function update(){
+    current+=increment;
+    if(current<target){
+      counter.textContent=target%1!==0?current.toFixed(2):Math.floor(current);
+      requestAnimationFrame(update);
+    }else{
+      counter.textContent=target%1?target.toFixed(2):target+"+";
+    }
+  }
+  update();
+});
+
+/* Typing Effect */
+const skills=["Prometheus","Grafana","Azure AKS","AWS","Jenkins","ArgoCD","Kubernetes"];
+let i=0,j=0;
+const el=document.getElementById("typing");
 function type(){
  if(j<skills[i].length){el.textContent+=skills[i][j++];setTimeout(type,120);}
- else setTimeout(erase,1200);
+ else setTimeout(erase,1500);
 }
 function erase(){
  if(j>0){el.textContent=skills[i].substring(0,--j);setTimeout(erase,60);}
- else{i=(i+1)%skills.length;setTimeout(type,300);}
+ else{i=(i+1)%skills.length;setTimeout(type,400);}
 }
 type();
-
-document.getElementById("toggle").onclick=()=>document.body.classList.toggle("light");
 </script>
 
 </body>
